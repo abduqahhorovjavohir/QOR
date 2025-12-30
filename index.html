@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #2c3e50; /* Orqa fon rangi */
+        }
+
+        .snow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw; /* Ekran o‘lchamida kenglik */
+            height: 100vh; /* Ekran o‘lchamida balandlik */
+            pointer-events: none; /* Foydalanuvchi o‘zaro ta’sir o‘tkazmasligi uchun */
+        }
+
+        .flake {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #fff; /* Qor tomchilarining rangi */
+            border-radius: 50%; /* Yumshoq dumaloq shakl */
+            opacity: 0.8;
+            animation: fall linear infinite, drift linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh); /* Qor tomchilari pastga oqishi */
+            }
+        }
+
+        @keyframes drift {
+            to {
+                transform: translateX(100vw); /* Qor tomchilari yon tomonga siljishi */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="snow" id="snow"></div>
+
+    <script>
+        function createSnow() {
+            const snowContainer = document.getElementById('snow');
+            const numberOfFlakes = 200; // Qor tomchilarning soni
+
+            // Ekran o‘lchamlarini olish
+            const screenWidth = window.innerWidth;
+            const screenHeight = window.innerHeight;
+
+            for (let i = 0; i < numberOfFlakes; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'flake';
+                flake.style.left = `${Math.random() * screenWidth}px`; // Ekran bo‘ylab tasodifiy X pozitsiya
+                flake.style.top = `${Math.random() * screenHeight}px`; // Ekran bo‘ylab tasodifiy Y pozitsiya
+                flake.style.animationDuration = `${Math.random() * 5 + 5}s`; // Qor tomchining tushish tezligi
+                flake.style.animationDelay = `${Math.random() * 10}s`; // Qor tomchining boshlanish vaqti
+                flake.style.animationName = 'fall, drift'; // Animatsiya nomlarini belgilash
+                flake.style.animationTimingFunction = 'linear, ease-in'; // Animatsiya vaqtini belgilash
+                flake.style.animationDuration = `${Math.random() * 10 + 10}s, ${Math.random() * 15 + 15}s`; // Animatsiya davomiyligi
+                snowContainer.appendChild(flake);
+            }
+        }
+
+        // Ekran o‘lchamlari o‘zgarganida qorni qayta yaratish
+        function resizeHandler() {
+            const snowContainer = document.getElementById('snow');
+            snowContainer.innerHTML = ''; // Eski qor tomchilarini olib tashlash
+            createSnow(); // Yangi qor tomchilarini yaratish
+        }
+
+        window.addEventListener('resize', resizeHandler);
+
+        // Dastlabki qorni yaratish
+        createSnow();
+    </script>
+</body>
+</html>
